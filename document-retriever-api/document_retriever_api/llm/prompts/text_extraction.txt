@@ -1,0 +1,13 @@
+---
+structured_output: false
+model_name: gemini-2.5-flash
+description: "Extract plain text content from medical PDF documents"
+---
+
+Extrahieren Sie den Inhalt aus diesem medizinischen PDF-Dokument und formatieren Sie ihn als sauberen, gut strukturierten Markdown-Text.
+
+Bewahren Sie die Dokumentstruktur, Überschriften, Listen und Formatierung. Fügen Sie alle Tabellen, Abbildungen oder wichtigen Formatierungselemente ein.
+
+Stellen Sie sicher, dass die Ausgabe ordnungsgemäß formatiert und lesbar ist. Achten Sie besonders auf medizinische Terminologie und deren korrekte Darstellung.
+
+Bei Patientendaten ist höchste Genauigkeit erforderlich - überprüfen Sie alle Werte und Namen sorgfältig.

@@ -1,0 +1,48 @@
+---
+structured_output: true
+model_name: gemini-2.5-flash-lite
+output_type: document_summary
+output_schema: |
+  {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "description": "Eine umfassende Zusammenfassung des Dokumentinhalts auf Deutsch"
+      },
+      "tags": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Relevante medizinische Tags/Stichwörter aus dem Dokument"
+      },
+      "document_type": {
+        "type": "string",
+        "description": "Medizinische Fachabteilung (z.B. Pathologie, Notfallmedizin, Kardiologie, Radiologie, Chirurgie, Innere Medizin, Neurologie, Orthopädie, Gynäkologie, Pädiatrie, Anästhesie, Dermatologie, Urologie, Gastroenterologie, Pneumologie, Endokrinologie, Nephrologie, Hämatologie, Onkologie, Psychiatrie, Augenheilkunde, HNO, Zahnmedizin, etc.)"
+      },
+      "confidence_score": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "description": "Vertrauensscore für die Extraktion (0.0 bis 1.0), wobei 1.0 höchste Genauigkeit bedeutet"
+      }
+    },
+    "required": ["summary", "tags", "document_type", "confidence_score"]
+  }
+---
+
+Analysieren Sie dieses medizinische PDF-Dokument sorgfältig und extrahieren Sie umfassende Informationen.
+
+Erstellen Sie eine detaillierte Zusammenfassung, identifizieren Sie wichtige medizinische Entitäten, bestimmen Sie die Fachabteilung, bewerten Sie die Dringlichkeit und extrahieren Sie relevante medizinische Tags.
+
+Seien Sie äußerst gründlich und präzise in Ihrer Analyse, da es sich um sensible Patientendaten handelt. Achten Sie besonders auf medizinische Terminologie, Laborwerte, Diagnosen und Behandlungsempfehlungen.
+
+Bei Unsicherheiten markieren Sie diese entsprechend. Die Genauigkeit ist von höchster Bedeutung für die Patientenversorgung.
+
+
+Anleitung:
+- Erstellen Sie eine umfassende Zusammenfassung des Dokumentinhalts
+- Identifizieren Sie relevante medizinische Tags und Stichwörter
+- Bestimmen Sie die medizinische Fachabteilung
+- Bewerten Sie Ihre Vertrauen in die Extraktion mit einem Score zwischen 0.0 und 1.0
+
+Antworten Sie ausschließlich im JSON-Format entsprechend dem vorgegebenen Schema.
