@@ -1,0 +1,198 @@
+{
+  "query": "Welche Behandlungsoptionen gibt es für Diabetes Typ 2 bei älteren Patienten mit Herz-Kreislauf-Erkrankungen?",
+  "decomposed_query": {
+    "sub_queries": [
+      {
+        "query": "Diabetes Typ 2 Behandlungsoptionen",
+        "focus": "Grundlegende Therapieansätze für Diabetes Typ 2",
+        "priority": 1
+      },
+      {
+        "query": "Diabetes Behandlung ältere Patienten",
+        "focus": "Altersspezifische Therapieanpassungen",
+        "priority": 2
+      },
+      {
+        "query": "Diabetes Herz-Kreislauf-Erkrankungen",
+        "focus": "Behandlung bei kardiovaskulären Komorbiditäten",
+        "priority": 2
+      },
+      {
+        "query": "Diabetes Medikamente ältere Patienten",
+        "focus": "Medikamentöse Therapie bei Senioren",
+        "priority": 3
+      }
+    ],
+    "search_keywords": [
+      "Diabetes Typ 2",
+      "Behandlung",
+      "Therapie",
+      "ältere Patienten",
+      "Senioren",
+      "Herz-Kreislauf",
+      "kardiovaskulär",
+      "Komorbidität",
+      "Medikamente",
+      "Insulin",
+      "Metformin"
+    ],
+    "main_intent": "Vergleich der Diabetes-Behandlung zwischen älteren und jüngeren Patienten mit besonderem Fokus auf Herz-Kreislauf-Erkrankungen",
+    "search_strategy": "Parallele Suche nach Hauptaspekten, gefolgt von spezifischen Vergleichen und Altersunterschieden"
+  },
+  "total_chunks_found": 12,
+  "search_config": {
+    "k_vec": 300,
+    "k_fzy": 300,
+    "w_vec": 0.85,
+    "w_fzy": 0.15,
+    "trigram_threshold": 0.3
+  },
+  "results": [
+    {
+      "chunk_id": "chunk_1_1",
+      "document_id": "doc_1_1",
+      "patient_id": "P123",
+      "chunk_sequence_index": 1,
+      "content": "Sample content for Diabetes Typ 2 Behandlungsoptionen - chunk 1",
+      "hybrid_score": 0.8,
+      "vec_score": 0.75,
+      "fzy_score": 0.7000000000000001,
+      "normalized_score": 0.8,
+      "sub_query": "Diabetes Typ 2 Behandlungsoptionen",
+      "sub_query_priority": 1,
+      "sub_query_focus": "Grundlegende Therapieansätze für Diabetes Typ 2"
+    },
+    {
+      "chunk_id": "chunk_2_1",
+      "document_id": "doc_2_1",
+      "patient_id": "P123",
+      "chunk_sequence_index": 1,
+      "content": "Sample content for Diabetes Behandlung ältere Patienten - chunk 1",
+      "hybrid_score": 0.8,
+      "vec_score": 0.75,
+      "fzy_score": 0.7000000000000001,
+      "normalized_score": 0.8,
+      "sub_query": "Diabetes Behandlung ältere Patienten",
+      "sub_query_priority": 2,
+      "sub_query_focus": "Altersspezifische Therapieanpassungen"
+    },
+    {
+      "chunk_id": "chunk_3_1",
+      "document_id": "doc_3_1",
+      "patient_id": "P123",
+      "chunk_sequence_index": 1,
+      "content": "Sample content for Diabetes Herz-Kreislauf-Erkrankungen - chunk 1",
+      "hybrid_score": 0.8,
+      "vec_score": 0.75,
+      "fzy_score": 0.7000000000000001,
+      "normalized_score": 0.8,
+      "sub_query": "Diabetes Herz-Kreislauf-Erkrankungen",
+      "sub_query_priority": 2,
+      "sub_query_focus": "Behandlung bei kardiovaskulären Komorbiditäten"
+    },
+    {
+      "chunk_id": "chunk_4_1",
+      "document_id": "doc_4_1",
+      "patient_id": "P123",
+      "chunk_sequence_index": 1,
+      "content": "Sample content for Diabetes Medikamente ältere Patienten - chunk 1",
+      "hybrid_score": 0.8,
+      "vec_score": 0.75,
+      "fzy_score": 0.7000000000000001,
+      "normalized_score": 0.8,
+      "sub_query": "Diabetes Medikamente ältere Patienten",
+      "sub_query_priority": 3,
+      "sub_query_focus": "Medikamentöse Therapie bei Senioren"
+    },
+    {
+      "chunk_id": "chunk_1_2",
+      "document_id": "doc_1_2",
+      "patient_id": "P123",
+      "chunk_sequence_index": 2,
+      "content": "Sample content for Diabetes Typ 2 Behandlungsoptionen - chunk 2",
+      "hybrid_score": 0.7,
+      "vec_score": 0.6499999999999999,
+      "fzy_score": 0.6000000000000001,
+      "normalized_score": 0.7,
+      "sub_query": "Diabetes Typ 2 Behandlungsoptionen",
+      "sub_query_priority": 1,
+      "sub_query_focus": "Grundlegende Therapieansätze für Diabetes Typ 2"
+    },
+    {
+      "chunk_id": "chunk_2_2",
+      "document_id": "doc_2_2",
+      "patient_id": "P123",
+      "chunk_sequence_index": 2,
+      "content": "Sample content for Diabetes Behandlung ältere Patienten - chunk 2",
+      "hybrid_score": 0.7,
+      "vec_score": 0.6499999999999999,
+      "fzy_score": 0.6000000000000001,
+      "normalized_score": 0.7,
+      "sub_query": "Diabetes Behandlung ältere Patienten",
+      "sub_query_priority": 2,
+      "sub_query_focus": "Altersspezifische Therapieanpassungen"
+    },
+    {
+      "chunk_id": "chunk_3_2",
+      "document_id": "doc_3_2",
+      "patient_id": "P123",
+      "chunk_sequence_index": 2,
+      "content": "Sample content for Diabetes Herz-Kreislauf-Erkrankungen - chunk 2",
+      "hybrid_score": 0.7,
+      "vec_score": 0.6499999999999999,
+      "fzy_score": 0.6000000000000001,
+      "normalized_score": 0.7,
+      "sub_query": "Diabetes Herz-Kreislauf-Erkrankungen",
+      "sub_query_priority": 2,
+      "sub_query_focus": "Behandlung bei kardiovaskulären Komorbiditäten"
+    },
+    {
+      "chunk_id": "chunk_4_2",
+      "document_id": "doc_4_2",
+      "patient_id": "P123",
+      "chunk_sequence_index": 2,
+      "content": "Sample content for Diabetes Medikamente ältere Patienten - chunk 2",
+      "hybrid_score": 0.7,
+      "vec_score": 0.6499999999999999,
+      "fzy_score": 0.6000000000000001,
+      "normalized_score": 0.7,
+      "sub_query": "Diabetes Medikamente ältere Patienten",
+      "sub_query_priority": 3,
+      "sub_query_focus": "Medikamentöse Therapie bei Senioren"
+    },
+    {
+      "chunk_id": "chunk_1_3",
+      "document_id": "doc_1_3",
+      "patient_id": "P123",
+      "chunk_sequence_index": 3,
+      "content": "Sample content for Diabetes Typ 2 Behandlungsoptionen - chunk 3",
+      "hybrid_score": 0.6,
+      "vec_score": 0.5499999999999999,
+      "fzy_score": 0.5,
+      "normalized_score": 0.6,
+      "sub_query": "Diabetes Typ 2 Behandlungsoptionen",
+      "sub_query_priority": 1,
+      "sub_query_focus": "Grundlegende Therapieansätze für Diabetes Typ 2"
+    },
+    {
+      "chunk_id": "chunk_2_3",
+      "document_id": "doc_2_3",
+      "patient_id": "P123",
+      "chunk_sequence_index": 3,
+      "content": "Sample content for Diabetes Behandlung ältere Patienten - chunk 3",
+      "hybrid_score": 0.6,
+      "vec_score": 0.5499999999999999,
+      "fzy_score": 0.5,
+      "normalized_score": 0.6,
+      "sub_query": "Diabetes Behandlung ältere Patienten",
+      "sub_query_priority": 2,
+      "sub_query_focus": "Altersspezifische Therapieanpassungen"
+    }
+  ],
+  "search_summary": {
+    "sub_queries_executed": 4,
+    "total_searches_performed": 4,
+    "hybrid_search_enabled": true,
+    "fuzzy_search_enabled": true
+  }
+}

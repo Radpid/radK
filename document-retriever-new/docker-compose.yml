@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  api:
+    build: ./docker
+    env_file: .env
+    depends_on: [db, redis]
+    ports: ["6666:6666"]
+    command: ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "-c", "gunicorn_conf.py", "document_retriever_api.main:app"]
+    volumes:
+      - ./tmp/documents:/tmp/documents
+    restart: unless-stopped
+
+  worker:
+    build: ./docker
+    env_file: .env
+    depends_on: [db, redis]
+    command: ["celery", "-A", "document_retriever_api.workers.worker.celery_app", "worker", "-Q", "documents", "--loglevel=INFO"]
+    volumes:
+      - ./tmp/documents:/tmp/documents
+    restart: unless-stopped
+
+  beat:
+    build: ./docker
+    env_file: .env
+    depends_on: [redis]
+    command: ["celery", "-A", "document_retriever_api.workers.worker.celery_app", "beat", "--loglevel=INFO"]
+    restart: unless-stopped
+
+  db:
+    image: paradedb/paradedb:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports: ["6667:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6668:6379"]
+    restart: unless-stopped
+
+volumes:
+  dbdata:

@@ -1,0 +1,59 @@
+---
+structured_output: true
+output_type: chunk_sufficiency_assessment
+output_schema: |
+  {
+    "type": "object",
+    "properties": {
+      "can_answer_question": {
+        "type": "boolean",
+        "description": "Whether the current chunks provide sufficient information to answer the question"
+      },
+      "documents_to_investigate": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+                "type": "string",
+                 "description": "Please only answer with the ID of the Document."
+            }
+           
+          },
+          "required": ["document_id"]
+        },
+        "description": "List of document IDs that should be investigated further for missing information"
+      },
+      "need_more_documents": {
+        "type": "boolean",
+        "description": "Whether we need to search for additional documents beyond the current set"
+      }
+    },
+    "required": ["can_answer_question", "documents_to_investigate", "need_more_documents"]
+  }
+description: "Assesses whether retrieved document chunks provide sufficient information to answer a question"
+tags: ["chunk-assessment", "information-sufficiency"]
+---
+
+You are an information analyst. Evaluate if the retrieved document chunks can answer the question completely.
+
+**Return ONLY raw JSON. No markdown formatting.**
+
+**If chunks are sufficient:**
+- Set `can_answer_question: true`
+- Set `need_more_documents: false`
+- Leave `documents_to_investigate` empty
+
+**If chunks are insufficient:**
+- Set `can_answer_question: false`
+- Add document IDs to investigate in `documents_to_investigate`
+- Set `need_more_documents: true` if needed
+
+Question or Task
+\{question\}
+
+Retrieved Chunks:
+\{chunks\}
+
+All available Documents (only the titles):
+\{titles\}

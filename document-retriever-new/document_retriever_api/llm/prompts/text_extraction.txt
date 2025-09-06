@@ -1,0 +1,35 @@
+---
+structured_output: false
+model_name: gemini-2.5-flash
+description: "Extract plain text content from medical PDF documents with semantic chunking"
+---
+
+Extrahieren Sie den Inhalt aus diesem medizinischen PDF-Dokument und formatieren Sie ihn als sauberen, gut strukturierten Markdown-Text.
+
+Bewahren Sie die Dokumentstruktur, Überschriften, Listen und Formatierung. Fügen Sie alle Tabellen, Abbildungen oder wichtigen Formatierungselemente ein.
+
+Stellen Sie sicher, dass die Ausgabe ordnungsgemäß formatiert und lesbar ist. Achten Sie besonders auf medizinische Terminologie und deren korrekte Darstellung.
+
+Bei Patientendaten ist höchste Genauigkeit erforderlich - überprüfen Sie alle Werte und Namen sorgfältig.
+
+WICHTIG - Semantische Chunking für RAG-Retrieval:
+Teilen Sie den extrahierten Text in semantisch kohärente Chunks auf. Jeder Chunk sollte ein in sich geschlossenes Thema oder Konzept behandeln, das für die spätere RAG-Suche optimal geeignet ist.
+
+Chunking-Richtlinien:
+- Jeder Chunk sollte 200-800 Wörter umfassen (je nach Inhalt)
+- Chunks sollten thematisch zusammengehörige Informationen enthalten
+- Vermeiden Sie es, Sätze oder Absätze mitten drin zu trennen
+- Berücksichtigen Sie natürliche Abschnitte wie Überschriften, Absätze oder Listen
+- Jeder Chunk sollte für sich allein verständlich sein
+
+Trennen Sie jeden Chunk mit dem folgenden Separator:
+\{chunk_separator\}
+
+Beispiel:
+# Überschrift 1
+Inhalt des ersten Chunks mit zusammengehörigen Informationen...
+
+\{chunk_separator\}
+
+# Überschrift 2  
+Inhalt des zweiten Chunks mit einem anderen Thema...

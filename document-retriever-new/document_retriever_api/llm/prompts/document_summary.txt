@@ -1,0 +1,55 @@
+---
+structured_output: true
+model_name: gemini-2.5-flash-lite
+output_type: document_content_analysis
+output_schema: |
+  {
+    "type": "object",
+    "properties": {
+      "content_overview": {
+        "type": "string",
+        "description": "Strukturierte Inhaltsangabe des Dokuments in Stichpunkten - alle wesentlichen Inhalte und Informationen, die das Dokument behandelt"
+      },
+      "key_topics": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Hauptthemen und -konzepte des Dokuments (3-5 Stichwörter)"
+      },
+      "medical_entities": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Wichtige medizinische Entitäten: Diagnosen, Symptome, Medikamente, Verfahren, Laborwerte (falls vorhanden)"
+      },
+      "document_type": {
+        "type": "string",
+        "description": "Medizinische Fachabteilung (z.B. Pathologie, Notfallmedizin, Kardiologie, Radiologie, Chirurgie, Innere Medizin, Neurologie, Orthopädie, Gynäkologie, Pädiatrie, Anästhesie, Dermatologie, Urologie, Gastroenterologie, Pneumologie, Endokrinologie, Nephrologie, Hämatologie, Onkologie, Psychiatrie, Augenheilkunde, HNO, Zahnmedizin, etc.)"
+      },
+      "relevance_indicators": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Schlüsselwörter und Konzepte, die für die Bewertung der Relevanz des Dokuments wichtig sind"
+      }
+    },
+    "required": ["content_overview", "key_topics", "medical_entities", "document_type", "relevance_indicators"]
+  }
+---
+
+Analysieren Sie dieses medizinische PDF-Dokument und erstellen Sie eine strukturierte Inhaltsangabe.
+
+Das Ziel ist es, die relevanten Inhalte so zu erfassen, dass ein LLM beurteilen kann, ob dieses Dokument für die Beantwortung einer konkreten Frage oder die Bearbeitung einer spezifischen Aufgabe notwendig ist.
+
+Fokussieren Sie sich auf:
+- Was wird im Dokument behandelt/beschrieben?
+- Welche Art von Informationen enthält es?
+- Welche medizinischen Konzepte und Entitäten sind relevant?
+- Welche Schlüsselwörter helfen bei der Relevanzbewertung?
+
+Seien Sie präzise und strukturiert. Das Ergebnis soll eine schnelle Bewertung ermöglichen, ob das Dokument für eine bestimmte Anfrage relevant ist.
+
+Anleitung:
+- Erstellen Sie eine strukturierte Inhaltsangabe in Stichpunkten mit allen wesentlichen Inhalten
+- Identifizieren Sie Hauptthemen und wichtige medizinische Entitäten
+- Bestimmen Sie die medizinische Fachabteilung
+- Extrahieren Sie Relevanzindikatoren für die Bewertung
+
+Antworten Sie ausschließlich im JSON-Format entsprechend dem vorgegebenen Schema.

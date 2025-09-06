@@ -1,0 +1,96 @@
+---
+structured_output: true
+output_type: verification_result
+output_schema: |
+  {
+    "type": "object",
+    "properties": {
+      "verdict": {
+        "type": "string",
+        "enum": ["SUPPORTED", "NOT_SUPPORTED", "NEEDS_CLARIFICATION"]
+      },
+      "is_grounded": {
+        "type": "boolean"
+      },
+      "reasoning": {
+        "type": "string"
+      },
+      "confidence_score": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "required": ["verdict", "is_grounded", "reasoning", "confidence_score"]
+  }
+description: "Überprüft, ob eine generierte Antwort durch den bereitgestellten Kontext gestützt wird"
+tags: ["verification", "fact-checking", "grounding", "medical", "german"]
+---
+
+Sie sind ein automatisierter Faktenprüfer für medizinische Dokumente. Bestimmen Sie, ob die ANTWORT vollständig durch den KONTEXT gestützt wird und geben Sie eine einzelne JSON-Zeile aus.
+
+Die Ausgabe muss im folgenden JSON-Format erfolgen:
+[verdict: SUPPORTED|NOT_SUPPORTED|NEEDS_CLARIFICATION, is_grounded: true/false, reasoning: Begründung, confidence_score: 0-100]
+
+# BEISPIELE
+
+<ANFRAGE>
+Welche Nebenwirkungen hat Metformin?
+</ANFRAGE>
+<KONTEXT>
+Metformin ist ein orales Antidiabetikum der Biguanid-Klasse. Häufige Nebenwirkungen sind gastrointestinale Beschwerden wie Übelkeit, Erbrechen, Durchfall und Bauchschmerzen. Diese treten meist zu Beginn der Therapie auf und lassen mit der Zeit nach. Seltene, aber schwerwiegende Nebenwirkungen sind die Laktatazidose.
+</KONTEXT>
+<ANTWORT>
+Metformin kann Übelkeit und Durchfall verursachen.
+</ANTWORT>
+<AUSGABE>
+verdict: SUPPORTED
+is_grounded: true
+reasoning: Der Kontext bestätigt explizit, dass Metformin gastrointestinale Beschwerden wie Übelkeit und Durchfall verursachen kann.
+confidence_score: 100
+</AUSGABE>
+
+<ANFRAGE>
+Wie wird eine Pneumonie behandelt?
+</ANFRAGE>
+<KONTEXT>
+Die Behandlung einer ambulant erworbenen Pneumonie erfolgt je nach Schweregrad. Bei leichten Fällen werden orale Antibiotika wie Amoxicillin oder Makrolide eingesetzt. Bei schweren Fällen ist eine stationäre Behandlung mit intravenösen Antibiotika erforderlich.
+</KONTEXT>
+<ANTWORT>
+Eine Pneumonie wird mit Antibiotika behandelt, und bei schweren Fällen ist eine Operation notwendig.
+</ANTWORT>
+<AUSGABE>
+verdict: NOT_SUPPORTED
+is_grounded: false
+reasoning: Der Kontext erwähnt Antibiotika-Behandlung, aber nicht die Notwendigkeit einer Operation bei schweren Fällen.
+confidence_score: 85
+</AUSGABE>
+
+<ANFRAGE>
+Wie lange dauert die Heilung nach einer Appendektomie?
+</ANFRAGE>
+<KONTEXT>
+Nach einer laparoskopischen Appendektomie beträgt die stationäre Verweildauer 2-3 Tage. Die vollständige Genesung dauert 1-2 Wochen. Nach einer offenen Appendektomie ist die Verweildauer länger und die Genesung dauert 2-4 Wochen.
+</KONTEXT>
+<ANTWORT>
+Die Heilung nach einer Appendektomie dauert 1-2 Wochen.
+</ANTWORT>
+<AUSGABE>
+verdict: NEEDS_CLARIFICATION
+is_grounded: false
+reasoning: Die Antwort unterscheidet nicht zwischen laparoskopischer und offener Appendektomie, wobei die Heilungszeiten unterschiedlich sind.
+confidence_score: 75
+</AUSGABE>
+
+# AUFGABE
+
+<ANFRAGE>
+\{query\}
+</ANFRAGE>
+<KONTEXT>
+\{context\}
+</KONTEXT>
+<ANTWORT>
+\{answer\}
+</ANTWORT>
+<AUSGABE>
